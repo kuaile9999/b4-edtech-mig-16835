@@ -1,0 +1,366 @@
+test_01_seed_records_count (test_outputs.TestBaseline.test_01_seed_records_count) ... ok
+test_02_legacy_read_filters_deleted (test_outputs.TestBaseline.test_02_legacy_read_filters_deleted) ... ok
+test_03_legacy_write_inserts_record (test_outputs.TestBaseline.test_03_legacy_write_inserts_record) ... ok
+test_04_legacy_write_increments_version (test_outputs.TestBaseline.test_04_legacy_write_increments_version) ... ok
+test_05_legacy_soft_delete_hides_record (test_outputs.TestBaseline.test_05_legacy_soft_delete_hides_record) ... ok
+test_06_initial_cutover_stage_legacy_only (test_outputs.TestBaseline.test_06_initial_cutover_stage_legacy_only) ... ok
+test_07_table_for_shard_validates_bounds (test_outputs.TestBaseline.test_07_table_for_shard_validates_bounds) ... ok
+test_08_v1_read_contract_keys (test_outputs.TestBaseline.test_08_v1_read_contract_keys) ... ok
+test_09_migration_v2_recorded (test_outputs.TestMigrationAndCutover.test_09_migration_v2_recorded) ... FAIL
+test_10_shard_hash_deterministic_and_balanced (test_outputs.TestMigrationAndCutover.test_10_shard_hash_deterministic_and_balanced) ... FAIL
+test_11_shard_distribution_counts_all_4 (test_outputs.TestMigrationAndCutover.test_11_shard_distribution_counts_all_4) ... ERROR
+test_12_stale_version_ignored (test_outputs.TestMigrationAndCutover.test_12_stale_version_ignored) ... FAIL
+test_13_tombstone_never_resurrected (test_outputs.TestMigrationAndCutover.test_13_tombstone_never_resurrected) ... FAIL
+test_14_duplicate_upsert_idempotent (test_outputs.TestMigrationAndCutover.test_14_duplicate_upsert_idempotent) ... FAIL
+test_15_legacy_write_emits_outbox_event (test_outputs.TestMigrationAndCutover.test_15_legacy_write_emits_outbox_event) ... FAIL
+test_16_outbox_dispatch_pending_updates_shards (test_outputs.TestMigrationAndCutover.test_16_outbox_dispatch_pending_updates_shards) ... ERROR
+test_17_soft_delete_emits_delete_event_and_tombstone (test_outputs.TestMigrationAndCutover.test_17_soft_delete_emits_delete_event_and_tombstone) ... ERROR
+test_18_dual_write_keeps_legacy_and_shard_synced (test_outputs.TestMigrationAndCutover.test_18_dual_write_keeps_legacy_and_shard_synced) ... ERROR
+test_19_concurrent_12_threads_dual_write (test_outputs.TestMigrationAndCutover.test_19_concurrent_12_threads_dual_write) ... FAIL
+test_20_atomic_rollback_if_outbox_fails (test_outputs.TestMigrationAndCutover.test_20_atomic_rollback_if_outbox_fails) ... FAIL
+test_21_backfill_chunked_resumes_cleanly (test_outputs.TestMigrationAndCutover.test_21_backfill_chunked_resumes_cleanly) ... ERROR
+test_22_backfill_idempotent_rerun_no_duplicates (test_outputs.TestMigrationAndCutover.test_22_backfill_idempotent_rerun_no_duplicates) ... ERROR
+test_23_backfill_utc_timezone_cutoff (test_outputs.TestMigrationAndCutover.test_23_backfill_utc_timezone_cutoff) ... ERROR
+test_24_backfill_preserves_tombstones (test_outputs.TestMigrationAndCutover.test_24_backfill_preserves_tombstones) ... ERROR
+test_25_checkpoint_never_regresses (test_outputs.TestMigrationAndCutover.test_25_checkpoint_never_regresses) ... ERROR
+test_26_reconcile_detects_missing_and_mismatch (test_outputs.TestMigrationAndCutover.test_26_reconcile_detects_missing_and_mismatch) ... ERROR
+test_27_reconcile_detects_tombstone_mismatch (test_outputs.TestMigrationAndCutover.test_27_reconcile_detects_tombstone_mismatch) ... ERROR
+test_28_reconcile_detects_extra_in_shard (test_outputs.TestMigrationAndCutover.test_28_reconcile_detects_extra_in_shard) ... ERROR
+test_29_cutover_blocks_unreconciled_shard_primary (test_outputs.TestMigrationAndCutover.test_29_cutover_blocks_unreconciled_shard_primary) ... FAIL
+test_30_cutover_blocks_unreconciled_canary (test_outputs.TestMigrationAndCutover.test_30_cutover_blocks_unreconciled_canary) ... FAIL
+test_31_cutover_invalid_stage_or_pct_rejected (test_outputs.TestMigrationAndCutover.test_31_cutover_invalid_stage_or_pct_rejected) ... FAIL
+test_32_shadow_read_reports_parity_and_diffs (test_outputs.TestMigrationAndCutover.test_32_shadow_read_reports_parity_and_diffs) ... ERROR
+test_33_canary_routing_deterministic_split (test_outputs.TestMigrationAndCutover.test_33_canary_routing_deterministic_split) ... ERROR
+test_34_shard_primary_write_reverse_syncs_legacy (test_outputs.TestMigrationAndCutover.test_34_shard_primary_write_reverse_syncs_legacy) ... ERROR
+test_35_rollback_preserves_in_flight_writes (test_outputs.TestMigrationAndCutover.test_35_rollback_preserves_in_flight_writes) ... ERROR
+test_36_cutover_audit_chain_valid_after_transitions (test_outputs.TestMigrationAndCutover.test_36_cutover_audit_chain_valid_after_transitions) ... ERROR
+test_37_audit_chain_detects_payload_tamper (test_outputs.TestMigrationAndCutover.test_37_audit_chain_detects_payload_tamper) ... ERROR
+test_38_audit_chain_detects_prev_hash_break (test_outputs.TestMigrationAndCutover.test_38_audit_chain_detects_prev_hash_break) ... ERROR
+test_39_v1_read_unchanged_after_full_cutover (test_outputs.TestMigrationAndCutover.test_39_v1_read_unchanged_after_full_cutover) ... ERROR
+test_40_backfill_negative_batch_size_rejected (test_outputs.TestMigrationAndCutover.test_40_backfill_negative_batch_size_rejected) ... ERROR
+
+======================================================================
+ERROR: test_11_shard_distribution_counts_all_4 (test_outputs.TestMigrationAndCutover.test_11_shard_distribution_counts_all_4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 98, in test_11_shard_distribution_counts_all_4
+    dist = self.shards.shard_distribution()
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/shard_store.py", line 54, in shard_distribution
+    raise NotImplementedError("shard_distribution not implemented in baseline v1")
+NotImplementedError: shard_distribution not implemented in baseline v1
+
+======================================================================
+ERROR: test_16_outbox_dispatch_pending_updates_shards (test_outputs.TestMigrationAndCutover.test_16_outbox_dispatch_pending_updates_shards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 136, in test_16_outbox_dispatch_pending_updates_shards
+    res = self.outbox.dispatch_pending(self.shards)
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/outbox_writer.py", line 26, in dispatch_pending
+    raise NotImplementedError("dispatch_pending not implemented in baseline v1")
+NotImplementedError: dispatch_pending not implemented in baseline v1
+
+======================================================================
+ERROR: test_17_soft_delete_emits_delete_event_and_tombstone (test_outputs.TestMigrationAndCutover.test_17_soft_delete_emits_delete_event_and_tombstone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 146, in test_17_soft_delete_emits_delete_event_and_tombstone
+    self.assertEqual(self.shards.get_record("sd-1", "stu-11")["is_deleted"], 1)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_18_dual_write_keeps_legacy_and_shard_synced (test_outputs.TestMigrationAndCutover.test_18_dual_write_keeps_legacy_and_shard_synced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 153, in test_18_dual_write_keeps_legacy_and_shard_synced
+    self.assertEqual(self.shards.get_record("dw-1", "stu-12")["score"], 95.0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_21_backfill_chunked_resumes_cleanly (test_outputs.TestMigrationAndCutover.test_21_backfill_chunked_resumes_cleanly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 185, in test_21_backfill_chunked_resumes_cleanly
+    c1 = self.backfill.run_backfill_chunk("j1", batch_size=5)
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_22_backfill_idempotent_rerun_no_duplicates (test_outputs.TestMigrationAndCutover.test_22_backfill_idempotent_rerun_no_duplicates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 197, in test_22_backfill_idempotent_rerun_no_duplicates
+    while not self.backfill.run_backfill_chunk("j2", batch_size=8)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_23_backfill_utc_timezone_cutoff (test_outputs.TestMigrationAndCutover.test_23_backfill_utc_timezone_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 206, in test_23_backfill_utc_timezone_cutoff
+    res = self.backfill.run_backfill_chunk("tz", batch_size=20, cutoff_iso="2026-05-01T10:30:00Z")
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_24_backfill_preserves_tombstones (test_outputs.TestMigrationAndCutover.test_24_backfill_preserves_tombstones)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 215, in test_24_backfill_preserves_tombstones
+    while not self.backfill.run_backfill_chunk("tb", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_25_checkpoint_never_regresses (test_outputs.TestMigrationAndCutover.test_25_checkpoint_never_regresses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 221, in test_25_checkpoint_never_regresses
+    self.assertEqual(self.backfill.set_checkpoint_safe("cp", "rec-010"), "rec-010")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 16, in set_checkpoint_safe
+    raise NotImplementedError("set_checkpoint_safe not implemented in baseline v1")
+NotImplementedError: set_checkpoint_safe not implemented in baseline v1
+
+======================================================================
+ERROR: test_26_reconcile_detects_missing_and_mismatch (test_outputs.TestMigrationAndCutover.test_26_reconcile_detects_missing_and_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 226, in test_26_reconcile_detects_missing_and_mismatch
+    r0 = self.backfill.reconcile_all()
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 19, in reconcile_all
+    raise NotImplementedError("reconcile_all not implemented in baseline v1")
+NotImplementedError: reconcile_all not implemented in baseline v1
+
+======================================================================
+ERROR: test_27_reconcile_detects_tombstone_mismatch (test_outputs.TestMigrationAndCutover.test_27_reconcile_detects_tombstone_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 238, in test_27_reconcile_detects_tombstone_mismatch
+    while not self.backfill.run_backfill_chunk("rec2", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_28_reconcile_detects_extra_in_shard (test_outputs.TestMigrationAndCutover.test_28_reconcile_detects_extra_in_shard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 247, in test_28_reconcile_detects_extra_in_shard
+    while not self.backfill.run_backfill_chunk("rec3", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_32_shadow_read_reports_parity_and_diffs (test_outputs.TestMigrationAndCutover.test_32_shadow_read_reports_parity_and_diffs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 274, in test_32_shadow_read_reports_parity_and_diffs
+    d0 = self.cutover.shadow_read("stu-01")
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/cutover_ctl.py", line 28, in shadow_read
+    raise NotImplementedError("shadow_read not implemented in baseline v1")
+NotImplementedError: shadow_read not implemented in baseline v1
+
+======================================================================
+ERROR: test_33_canary_routing_deterministic_split (test_outputs.TestMigrationAndCutover.test_33_canary_routing_deterministic_split)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 283, in test_33_canary_routing_deterministic_split
+    while not self.backfill.run_backfill_chunk("cn", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_34_shard_primary_write_reverse_syncs_legacy (test_outputs.TestMigrationAndCutover.test_34_shard_primary_write_reverse_syncs_legacy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 291, in test_34_shard_primary_write_reverse_syncs_legacy
+    while not self.backfill.run_backfill_chunk("sp", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_35_rollback_preserves_in_flight_writes (test_outputs.TestMigrationAndCutover.test_35_rollback_preserves_in_flight_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 301, in test_35_rollback_preserves_in_flight_writes
+    while not self.backfill.run_backfill_chunk("rb", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_36_cutover_audit_chain_valid_after_transitions (test_outputs.TestMigrationAndCutover.test_36_cutover_audit_chain_valid_after_transitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 318, in test_36_cutover_audit_chain_valid_after_transitions
+    while not self.backfill.run_backfill_chunk("au", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_37_audit_chain_detects_payload_tamper (test_outputs.TestMigrationAndCutover.test_37_audit_chain_detects_payload_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 330, in test_37_audit_chain_detects_payload_tamper
+    res = self.cutover.verify_audit_chain()
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/cutover_ctl.py", line 42, in verify_audit_chain
+    raise NotImplementedError("verify_audit_chain not implemented in baseline v1")
+NotImplementedError: verify_audit_chain not implemented in baseline v1
+
+======================================================================
+ERROR: test_38_audit_chain_detects_prev_hash_break (test_outputs.TestMigrationAndCutover.test_38_audit_chain_detects_prev_hash_break)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 339, in test_38_audit_chain_detects_prev_hash_break
+    res = self.cutover.verify_audit_chain()
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/cutover_ctl.py", line 42, in verify_audit_chain
+    raise NotImplementedError("verify_audit_chain not implemented in baseline v1")
+NotImplementedError: verify_audit_chain not implemented in baseline v1
+
+======================================================================
+ERROR: test_39_v1_read_unchanged_after_full_cutover (test_outputs.TestMigrationAndCutover.test_39_v1_read_unchanged_after_full_cutover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 346, in test_39_v1_read_unchanged_after_full_cutover
+    while not self.backfill.run_backfill_chunk("v1", batch_size=20)["done"]:
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+ERROR: test_40_backfill_negative_batch_size_rejected (test_outputs.TestMigrationAndCutover.test_40_backfill_negative_batch_size_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 354, in test_40_backfill_negative_batch_size_rejected
+    self.backfill.run_backfill_chunk("bad", batch_size=0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "./files/干活/order_16835/b4_edtech_mig_16835/environment/app/backfill_job.py", line 13, in run_backfill_chunk
+    raise NotImplementedError("run_backfill_chunk not implemented in baseline v1")
+NotImplementedError: run_backfill_chunk not implemented in baseline v1
+
+======================================================================
+FAIL: test_09_migration_v2_recorded (test_outputs.TestMigrationAndCutover.test_09_migration_v2_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 85, in test_09_migration_v2_recorded
+    self.assertIn("v2_studyledger_sharded_migration", rows)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'v2_studyledger_sharded_migration' not found in {'v1_baseline'}
+
+======================================================================
+FAIL: test_10_shard_hash_deterministic_and_balanced (test_outputs.TestMigrationAndCutover.test_10_shard_hash_deterministic_and_balanced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 89, in test_10_shard_hash_deterministic_and_balanced
+    self.assertEqual(assigned, {0, 1, 2, 3})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Items in the second set but not the first:
+1
+2
+3
+
+======================================================================
+FAIL: test_12_stale_version_ignored (test_outputs.TestMigrationAndCutover.test_12_stale_version_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 107, in test_12_stale_version_ignored
+    self.assertFalse(res["applied"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_13_tombstone_never_resurrected (test_outputs.TestMigrationAndCutover.test_13_tombstone_never_resurrected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 116, in test_13_tombstone_never_resurrected
+    self.assertFalse(res["applied"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_14_duplicate_upsert_idempotent (test_outputs.TestMigrationAndCutover.test_14_duplicate_upsert_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 124, in test_14_duplicate_upsert_idempotent
+    self.assertFalse(res["applied"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_15_legacy_write_emits_outbox_event (test_outputs.TestMigrationAndCutover.test_15_legacy_write_emits_outbox_event)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 131, in test_15_legacy_write_emits_outbox_event
+    self.assertEqual(len(evs), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_19_concurrent_12_threads_dual_write (test_outputs.TestMigrationAndCutover.test_19_concurrent_12_threads_dual_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 170, in test_19_concurrent_12_threads_dual_write
+    self.assertIsNotNone(self.shards.get_record(f"cw-{i}", f"stu-{i}"))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_20_atomic_rollback_if_outbox_fails (test_outputs.TestMigrationAndCutover.test_20_atomic_rollback_if_outbox_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 179, in test_20_atomic_rollback_if_outbox_fails
+    with self.assertRaises(RuntimeError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_29_cutover_blocks_unreconciled_shard_primary (test_outputs.TestMigrationAndCutover.test_29_cutover_blocks_unreconciled_shard_primary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 259, in test_29_cutover_blocks_unreconciled_shard_primary
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_30_cutover_blocks_unreconciled_canary (test_outputs.TestMigrationAndCutover.test_30_cutover_blocks_unreconciled_canary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 264, in test_30_cutover_blocks_unreconciled_canary
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_31_cutover_invalid_stage_or_pct_rejected (test_outputs.TestMigrationAndCutover.test_31_cutover_invalid_stage_or_pct_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./files/干活/order_16835/b4_edtech_mig_16835/tests/test_outputs.py", line 268, in test_31_cutover_invalid_stage_or_pct_rejected
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.257s
+
+FAILED (failures=11, errors=21)

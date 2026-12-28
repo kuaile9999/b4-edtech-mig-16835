@@ -1,0 +1,146 @@
+{
+  "started_at": "2026-12-28T12:52:35.835802+00:00",
+  "finished_at": "2026-12-28T12:52:40.564300+00:00",
+  "total_mutants": 12,
+  "killed": 12,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "mutants": [
+    {
+      "mutant_id": "M01",
+      "file": "legacy_store.py",
+      "description": "Skip outbox emit on legacy write",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 379,
+      "killing_tests": [
+        "test_15_legacy_write_emits_outbox_event",
+        "test_16_outbox_dispatch_pending_updates_shards",
+        "test_20_atomic_rollback_if_outbox_fails"
+      ]
+    },
+    {
+      "mutant_id": "M02",
+      "file": "shard_store.py",
+      "description": "Resurrect deleted tombstone on replay",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 378,
+      "killing_tests": [
+        "test_13_tombstone_never_resurrected"
+      ]
+    },
+    {
+      "mutant_id": "M03",
+      "file": "shard_store.py",
+      "description": "Accept stale lower version overwrite",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 435,
+      "killing_tests": [
+        "test_12_stale_version_ignored"
+      ]
+    },
+    {
+      "mutant_id": "M04",
+      "file": "shard_store.py",
+      "description": "Break balanced shard hash (constant 0)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 386,
+      "killing_tests": [
+        "test_10_shard_hash_deterministic_and_balanced",
+        "test_11_shard_distribution_counts_all_4"
+      ]
+    },
+    {
+      "mutant_id": "M05",
+      "file": "backfill_job.py",
+      "description": "Allow checkpoint regression",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 376,
+      "killing_tests": [
+        "test_25_checkpoint_never_regresses"
+      ]
+    },
+    {
+      "mutant_id": "M06",
+      "file": "backfill_job.py",
+      "description": "Ignore UTC timezone cutoff filtering",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 385,
+      "killing_tests": [
+        "test_23_backfill_utc_timezone_cutoff"
+      ]
+    },
+    {
+      "mutant_id": "M07",
+      "file": "backfill_job.py",
+      "description": "Ignore tombstone mismatch in reconciler",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 418,
+      "killing_tests": [
+        "test_27_reconcile_detects_tombstone_mismatch"
+      ]
+    },
+    {
+      "mutant_id": "M08",
+      "file": "backfill_job.py",
+      "description": "Ignore value mismatch in reconciler",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 408,
+      "killing_tests": [
+        "test_26_reconcile_detects_missing_and_mismatch"
+      ]
+    },
+    {
+      "mutant_id": "M09",
+      "file": "cutover_ctl.py",
+      "description": "Bypass reconciler gate before shard_primary",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 392,
+      "killing_tests": [
+        "test_29_cutover_blocks_unreconciled_shard_primary",
+        "test_30_cutover_blocks_unreconciled_canary"
+      ]
+    },
+    {
+      "mutant_id": "M10",
+      "file": "cutover_ctl.py",
+      "description": "Skip reverse sync of shard-only records on rollback",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 374,
+      "killing_tests": [
+        "test_35_rollback_preserves_in_flight_writes"
+      ]
+    },
+    {
+      "mutant_id": "M11",
+      "file": "cutover_ctl.py",
+      "description": "Ignore prev_hash break in cutover audit chain",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 373,
+      "killing_tests": [
+        "test_38_audit_chain_detects_prev_hash_break"
+      ]
+    },
+    {
+      "mutant_id": "M12",
+      "file": "cutover_ctl.py",
+      "description": "Ignore entry_hash tamper in cutover audit chain",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 394,
+      "killing_tests": [
+        "test_37_audit_chain_detects_payload_tamper"
+      ]
+    }
+  ]
+}

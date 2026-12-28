@@ -1,0 +1,45 @@
+test_01_seed_records_count (test_outputs.TestBaseline.test_01_seed_records_count) ... ok
+test_02_legacy_read_filters_deleted (test_outputs.TestBaseline.test_02_legacy_read_filters_deleted) ... ok
+test_03_legacy_write_inserts_record (test_outputs.TestBaseline.test_03_legacy_write_inserts_record) ... ok
+test_04_legacy_write_increments_version (test_outputs.TestBaseline.test_04_legacy_write_increments_version) ... ok
+test_05_legacy_soft_delete_hides_record (test_outputs.TestBaseline.test_05_legacy_soft_delete_hides_record) ... ok
+test_06_initial_cutover_stage_legacy_only (test_outputs.TestBaseline.test_06_initial_cutover_stage_legacy_only) ... ok
+test_07_table_for_shard_validates_bounds (test_outputs.TestBaseline.test_07_table_for_shard_validates_bounds) ... ok
+test_08_v1_read_contract_keys (test_outputs.TestBaseline.test_08_v1_read_contract_keys) ... ok
+test_09_migration_v2_recorded (test_outputs.TestMigrationAndCutover.test_09_migration_v2_recorded) ... ok
+test_10_shard_hash_deterministic_and_balanced (test_outputs.TestMigrationAndCutover.test_10_shard_hash_deterministic_and_balanced) ... ok
+test_11_shard_distribution_counts_all_4 (test_outputs.TestMigrationAndCutover.test_11_shard_distribution_counts_all_4) ... ok
+test_12_stale_version_ignored (test_outputs.TestMigrationAndCutover.test_12_stale_version_ignored) ... ok
+test_13_tombstone_never_resurrected (test_outputs.TestMigrationAndCutover.test_13_tombstone_never_resurrected) ... ok
+test_14_duplicate_upsert_idempotent (test_outputs.TestMigrationAndCutover.test_14_duplicate_upsert_idempotent) ... ok
+test_15_legacy_write_emits_outbox_event (test_outputs.TestMigrationAndCutover.test_15_legacy_write_emits_outbox_event) ... ok
+test_16_outbox_dispatch_pending_updates_shards (test_outputs.TestMigrationAndCutover.test_16_outbox_dispatch_pending_updates_shards) ... ok
+test_17_soft_delete_emits_delete_event_and_tombstone (test_outputs.TestMigrationAndCutover.test_17_soft_delete_emits_delete_event_and_tombstone) ... ok
+test_18_dual_write_keeps_legacy_and_shard_synced (test_outputs.TestMigrationAndCutover.test_18_dual_write_keeps_legacy_and_shard_synced) ... ok
+test_19_concurrent_12_threads_dual_write (test_outputs.TestMigrationAndCutover.test_19_concurrent_12_threads_dual_write) ... ok
+test_20_atomic_rollback_if_outbox_fails (test_outputs.TestMigrationAndCutover.test_20_atomic_rollback_if_outbox_fails) ... ok
+test_21_backfill_chunked_resumes_cleanly (test_outputs.TestMigrationAndCutover.test_21_backfill_chunked_resumes_cleanly) ... ok
+test_22_backfill_idempotent_rerun_no_duplicates (test_outputs.TestMigrationAndCutover.test_22_backfill_idempotent_rerun_no_duplicates) ... ok
+test_23_backfill_utc_timezone_cutoff (test_outputs.TestMigrationAndCutover.test_23_backfill_utc_timezone_cutoff) ... ok
+test_24_backfill_preserves_tombstones (test_outputs.TestMigrationAndCutover.test_24_backfill_preserves_tombstones) ... ok
+test_25_checkpoint_never_regresses (test_outputs.TestMigrationAndCutover.test_25_checkpoint_never_regresses) ... ok
+test_26_reconcile_detects_missing_and_mismatch (test_outputs.TestMigrationAndCutover.test_26_reconcile_detects_missing_and_mismatch) ... ok
+test_27_reconcile_detects_tombstone_mismatch (test_outputs.TestMigrationAndCutover.test_27_reconcile_detects_tombstone_mismatch) ... ok
+test_28_reconcile_detects_extra_in_shard (test_outputs.TestMigrationAndCutover.test_28_reconcile_detects_extra_in_shard) ... ok
+test_29_cutover_blocks_unreconciled_shard_primary (test_outputs.TestMigrationAndCutover.test_29_cutover_blocks_unreconciled_shard_primary) ... ok
+test_30_cutover_blocks_unreconciled_canary (test_outputs.TestMigrationAndCutover.test_30_cutover_blocks_unreconciled_canary) ... ok
+test_31_cutover_invalid_stage_or_pct_rejected (test_outputs.TestMigrationAndCutover.test_31_cutover_invalid_stage_or_pct_rejected) ... ok
+test_32_shadow_read_reports_parity_and_diffs (test_outputs.TestMigrationAndCutover.test_32_shadow_read_reports_parity_and_diffs) ... ok
+test_33_canary_routing_deterministic_split (test_outputs.TestMigrationAndCutover.test_33_canary_routing_deterministic_split) ... ok
+test_34_shard_primary_write_reverse_syncs_legacy (test_outputs.TestMigrationAndCutover.test_34_shard_primary_write_reverse_syncs_legacy) ... ok
+test_35_rollback_preserves_in_flight_writes (test_outputs.TestMigrationAndCutover.test_35_rollback_preserves_in_flight_writes) ... ok
+test_36_cutover_audit_chain_valid_after_transitions (test_outputs.TestMigrationAndCutover.test_36_cutover_audit_chain_valid_after_transitions) ... ok
+test_37_audit_chain_detects_payload_tamper (test_outputs.TestMigrationAndCutover.test_37_audit_chain_detects_payload_tamper) ... ok
+test_38_audit_chain_detects_prev_hash_break (test_outputs.TestMigrationAndCutover.test_38_audit_chain_detects_prev_hash_break) ... ok
+test_39_v1_read_unchanged_after_full_cutover (test_outputs.TestMigrationAndCutover.test_39_v1_read_unchanged_after_full_cutover) ... ok
+test_40_backfill_negative_batch_size_rejected (test_outputs.TestMigrationAndCutover.test_40_backfill_negative_batch_size_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.270s
+
+OK
